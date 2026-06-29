@@ -1,0 +1,86 @@
+@page "/verification"
+@inject BlazorJSRuntime JS
+
+<RadzenText TextStyle="TextStyle.H4">Wrapper Verification</RadzenText>
+<RadzenText TextStyle="TextStyle.Body1" class="rz-mb-3" Style="color:#9aa0a6;">
+    Imports the Tango bundle and confirms every wrapped export resolves on the JS global
+    <code>TangoADB</code>. This needs no device - it validates the bundle and the C#-to-JS name mapping.
+</RadzenText>
+
+<RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" class="rz-mb-3">
+    <RadzenButton Text="Run checks" Icon="play_arrow" Disabled="@busy" Click="@Run" />
+    @if (ran)
+    {
+        <RadzenBadge BadgeStyle="@(failed == 0 ? BadgeStyle.Success : BadgeStyle.Danger)" Shade="Shade.Dark"
+                     Text="@($"{checks.Count - failed}/{checks.Count} passed")" Style="align-self:center;" />
+    }
+</RadzenStack>
+
+<RadzenText TextStyle="TextStyle.Body2" class="rz-mb-3">Bundled @@yume-chan/adb version: <b>@Tango.BundledLibraryVersion</b></RadzenText>
+
+@if (ran)
+{
+    <RadzenDataGrid Data="@checks" TItem="Check" Density="Density.Compact" Style="background:#0e1116;">
+        <Columns>
+            <RadzenDataGridColumn TItem="Check" Title="Export (TangoADB global path)" Property="Path" />
+            <RadzenDataGridColumn TItem="Check" Title="Result" Width="120px">
+                <Template Context="c">
+                    @if (c.Ok)
+                    {
+                        <RadzenBadge BadgeStyle="BadgeStyle.Success" Shade="Shade.Dark" Text="OK" />
+                    }
+                    else
+                    {
+                        <RadzenBadge BadgeStyle="BadgeStyle.Danger" Shade="Shade.Dark" Text="MISSING" />
+                    }
+                </Template>
+            </RadzenDataGridColumn>
+        </Columns>
+    </RadzenDataGrid>
+}
+
+@code {
+    record Check(string Path) { public bool Ok { get; set; } }
+    bool busy, ran;
+    int failed;
+
+    readonly List<Check> checks = new(new[]
+    {
+        "TangoADB",
+        "TangoADB.Adb",
+        "TangoADB.AdbDaemonTransport",
+        "TangoADB.AdbBanner",
+        "TangoADB.AdbPower",
+        "TangoADB.AdbSync",
+        "TangoADB.AdbDaemonWebUsbDeviceManager",
+        "TangoADB.AdbDaemonWebUsbDevice",
+        "TangoADB.AdbDaemonWebUsbConnection",
+        "TangoADB.AdbDaemonWebUsbDeviceObserver",
+        "TangoADB.AdbWebCredentialStore",
+        "TangoADB.AndroidBin",
+        "TangoADB.AndroidBin.PackageManager",
+        "TangoADB.Scrcpy",
+        "TangoADB.AdbScrcpy",
+        "TangoADB.WebCodecsVideoDecoder",
+        "TangoADB.TinyH264Decoder",
+        "TangoADB.StreamExtra",
+        "TangoADB.Event",
+    }.Select(p => new Check(p)));
+
+    async Task Run()
+    {
+        busy = true;
+        try
+        {
+            await Tango.Init();
+            failed = 0;
+            foreach (var c in checks)
+            {
+                c.Ok = !JS.IsUndefined(c.Path);
+                if (!c.Ok) failed++;
+            }
+            ran = true;
+        }
+        finally { busy = false; }
+    }
+}

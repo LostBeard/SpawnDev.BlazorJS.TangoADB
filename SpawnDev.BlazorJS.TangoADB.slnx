@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="SpawnDev.BlazorJS.TangoADB/SpawnDev.BlazorJS.TangoADB.csproj" />
+  <Project Path="SpawnDev.BlazorJS.TangoADB.Demo/SpawnDev.BlazorJS.TangoADB.Demo.csproj" />
+  <Project Path="SpawnDev.BlazorJS.TangoADB.Tests/SpawnDev.BlazorJS.TangoADB.Tests.csproj" />
+</Solution>
