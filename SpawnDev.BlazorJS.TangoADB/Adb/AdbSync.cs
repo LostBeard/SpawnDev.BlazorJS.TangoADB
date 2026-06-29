@@ -26,10 +26,10 @@ namespace SpawnDev.BlazorJS.TangoADB
         public AdbSyncStat(IJSInProcessObjectReference _ref) : base(_ref) { }
         /// <summary>The raw mode bits.</summary>
         public int Mode => JSRef!.Get<int>("mode");
-        /// <summary>The file size in bytes.</summary>
-        public long Size => JSRef!.Get<long>("size");
-        /// <summary>The modification time (unix seconds).</summary>
-        public long Mtime => JSRef!.Get<long>("mtime");
+        /// <summary>The file size in bytes. (Android 11+ returns this as a JS BigInt; read via SpawnDev's <see cref="BigInt{T}"/> which converts implicitly to long.)</summary>
+        public long Size => JSRef!.Get<BigInt<long>>("size");
+        /// <summary>The modification time (unix seconds). Read via <see cref="BigInt{T}"/> (BigInt on the v2 stat).</summary>
+        public long Mtime => JSRef!.Get<BigInt<long>>("mtime");
         /// <summary>The file type.</summary>
         public LinuxFileType Type => (LinuxFileType)JSRef!.Get<int>("type");
         /// <summary>The permission bits.</summary>
