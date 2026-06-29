@@ -36,7 +36,20 @@ var adb = new Adb(transport);
 var model = await adb.GetProp("ro.product.model");
 ```
 
-See the demo project for full Connect / Shell / Files / Install APK / Packages / Power / Screen examples.
+Prefer the managed helper? `AddTangoADB()` registers `TangoService`, whose `RequestAndConnect()`
+does the whole flow above (and tracks the current connection).
+
+## Documentation
+
+C#-focused guides are in [`Docs/`](Docs/) (the API mirrors Tango's, but C# differs - `async`/`await`,
+`JSObject` disposal, one `TangoADB` global):
+
+- [Getting started](Docs/getting-started.md) &middot; [Connecting](Docs/connecting.md)
+- [Shell](Docs/shell.md) &middot; [Files (sync)](Docs/files.md) &middot; [Packages & APKs](Docs/packages.md) &middot; [Power](Docs/power.md)
+- [Screen mirroring (scrcpy)](Docs/screen-mirroring.md) &middot; [Events & object lifetime](Docs/events-and-lifetime.md)
+
+See the demo project for full Connect / Shell / Files / Install APK / Packages / Power / Screen examples,
+and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ## What's wrapped
 
