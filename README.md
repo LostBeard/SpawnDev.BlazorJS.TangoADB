@@ -1,5 +1,7 @@
 # SpawnDev.BlazorJS.TangoADB
 
+[![NuGet](https://img.shields.io/nuget/dt/SpawnDev.BlazorJS.TangoADB.svg?label=SpawnDev.BlazorJS.TangoADB)](https://www.nuget.org/packages/SpawnDev.BlazorJS.TangoADB)
+
 A [SpawnDev.BlazorJS](https://github.com/LostBeard/SpawnDev.BlazorJS) wrapper around
 **[Tango](https://github.com/yume-chan/ya-webadb)** (`@yume-chan/ya-webadb`) - the TypeScript
 re-implementation of ADB that runs in the browser over **WebUSB**.
