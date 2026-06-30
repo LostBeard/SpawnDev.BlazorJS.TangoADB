@@ -95,8 +95,9 @@ pwsh SpawnDev.BlazorJS.TangoADB.Tests/bin/Release/net10.0/playwright.ps1 install
 dotnet test
 ```
 
-### Demo screenshots
-![Screen Copy scrcpy](https://raw.githubusercontent.com/LostBeard/SpawnDev.BlazorJS.TangoADB/master/SpawnDev.BlazorJS.TangoADB.Demo/wwwroot/screenshots/scrcpy-1.jpg)
+### Screenshots
+![Screen Copy scrcpy](https://raw.githubusercontent.com/LostBeard/SpawnDev.BlazorJS.TangoADB/master/SpawnDev.BlazorJS.TangoADB.Demo/wwwroot/screenshots/scrcpy-1.jpg)  
+![Screen Copy scrcpy](https://raw.githubusercontent.com/LostBeard/SpawnDev.BlazorJS.TangoADB/master/SpawnDev.BlazorJS.TangoADB.Demo/wwwroot/screenshots/packages-list.jpg)  
 
 ## The SpawnDev Crew
 
