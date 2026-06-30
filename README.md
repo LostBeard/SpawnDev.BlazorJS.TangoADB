@@ -96,7 +96,7 @@ dotnet test
 ```
 
 ### Demo screenshots
-![Desktop Benchmark Screenshot](https://raw.githubusercontent.com/LostBeard/SpawnDev.BlazorJS.TangoADB/master/SpawnDev.BlazorJS.TangoADB.Demo/wwwroot/screenshots/scrcpy-1.jpg)
+![Screen Copy scrcpy](https://raw.githubusercontent.com/LostBeard/SpawnDev.BlazorJS.TangoADB/master/SpawnDev.BlazorJS.TangoADB.Demo/wwwroot/screenshots/scrcpy-1.jpg)
 
 ## The SpawnDev Crew
 
