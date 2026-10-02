@@ -1,5 +1,4 @@
 @page "/install"
-@using Microsoft.AspNetCore.Components.Forms
 @using SpawnDev.BlazorJS.JSObjects
 @inject TangoService Tango
 @inject NotificationService Notifications
@@ -17,7 +16,7 @@
 else
 {
     <RadzenCard Variant="Variant.Outlined" class="rz-mb-3">
-        <InputFile OnChange="@OnFile" accept=".apk" />
+        <input type="file" accept=".apk" @ref="fileInput" @onchange="@OnFile" />
         @if (fileName != null)
         {
             <RadzenText TextStyle="TextStyle.Body2" class="rz-mt-2">@fileName (@($"{fileSize:N0}") bytes)</RadzenText>
@@ -36,17 +35,21 @@ else
 }
 
 @code {
-    IBrowserFile? selected;
+    ElementReference fileInput;
+    File? selected;
     string? fileName;
     long fileSize;
     string result = string.Empty;
     bool busy;
 
-    void OnFile(InputFileChangeEventArgs e)
+    void OnFile()
     {
-        selected = e.File;
-        fileName = e.File.Name;
-        fileSize = e.File.Size;
+        selected?.Dispose();
+        using var input = (HTMLInputElement?)fileInput;
+        using var files = input?.Files;
+        selected = files != null && files.Length > 0 ? files[0] : null;
+        fileName = selected?.Name;
+        fileSize = selected?.Size ?? 0;
         result = string.Empty;
     }
 
@@ -54,21 +57,16 @@ else
     {
         if (selected == null || Tango.Adb == null) return;
         busy = true;
-        result = $"Reading {fileName}...\n";
         try
         {
-            using var ms = new MemoryStream();
-            await selected.OpenReadStream(maxAllowedSize: 1024L * 1024 * 1024).CopyToAsync(ms);
-            var bytes = ms.ToArray();
-
-            result += $"Streaming {bytes.Length:N0} bytes to device and installing...\n";
-            using var blob = new Blob(new[] { bytes }, new BlobOptions { Type = "application/vnd.android.package-archive" });
-            using var stream = blob.Stream();
+            // The browser File's own stream goes straight to the device: the APK bytes never enter .NET.
+            result = $"Streaming {fileName} ({fileSize:N0} bytes) to device and installing...\n";
+            using var stream = selected.Stream();
 
             var pm = new PackageManager(Tango.Adb);
             var output = await pm.PushAndInstallStream(stream);
             result += (string.IsNullOrWhiteSpace(output) ? "Success." : output.Trim()) + "\n";
-            Notifications.Notify(new NotificationMessage { Severity = NotificationSeverity.Success, Summary = "Install complete", Detail = fileName, Duration = 5000 });
+            Notifications.Notify(new NotificationMessage { Severity = NotificationSeverity.Success, Summary = "Install complete", Detail = fileName ?? "", Duration = 5000 });
         }
         catch (Exception ex)
         {

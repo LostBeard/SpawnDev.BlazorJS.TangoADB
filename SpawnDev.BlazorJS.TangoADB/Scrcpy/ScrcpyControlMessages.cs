@@ -72,7 +72,9 @@ namespace SpawnDev.BlazorJS.TangoADB
     /// <summary>
     /// A touch event to inject (the <c>type</c> field is filled in by the writer). Mirrors
     /// <c>Omit&lt;ScrcpyInjectTouchControlMessage, "type"&gt;</c>.<br/>
-    /// Note: <see cref="PointerId"/> is a 64-bit value (the JS field is a <c>BigInt</c>).
+    /// Note: <see cref="PointerId"/> is a 64-bit value (the JS field is a <c>BigInt</c>), so it is a <see cref="BigInt{T}"/>:
+    /// Tango writes it with <c>setUint64</c> (<c>value &amp; 0xffn</c>), which throws "Cannot mix BigInt and other types" for
+    /// a JS number. A <c>long</c> converts implicitly.
     /// </summary>
     public class ScrcpyInjectTouchControlMessage
     {
@@ -81,7 +83,7 @@ namespace SpawnDev.BlazorJS.TangoADB
         public AndroidMotionEventAction Action { get; set; }
         /// <summary>The pointer id (64-bit; JS <c>BigInt</c>).</summary>
         [JsonPropertyName("pointerId")]
-        public long PointerId { get; set; }
+        public BigInt<long> PointerId { get; set; } = 0;
         /// <summary>The pointer X in device pixels.</summary>
         [JsonPropertyName("pointerX")]
         public int PointerX { get; set; }
@@ -137,13 +139,14 @@ namespace SpawnDev.BlazorJS.TangoADB
     /// <summary>
     /// A "set device clipboard" message (the <c>type</c> field is filled in by the writer). Mirrors
     /// <c>Omit&lt;ScrcpySetClipboardControlMessage, "type"&gt;</c>.<br/>
-    /// Note: <see cref="Sequence"/> is a 64-bit value (the JS field is a <c>BigInt</c>).
+    /// Note: <see cref="Sequence"/> is a 64-bit value (the JS field is a <c>BigInt</c>), so it is a <see cref="BigInt{T}"/>
+    /// (see <see cref="ScrcpyInjectTouchControlMessage.PointerId"/>). A <c>long</c> converts implicitly.
     /// </summary>
     public class ScrcpySetClipboardControlMessage
     {
         /// <summary>A sequence number to correlate the device acknowledgement (64-bit; JS <c>BigInt</c>).</summary>
         [JsonPropertyName("sequence")]
-        public long Sequence { get; set; }
+        public BigInt<long> Sequence { get; set; } = 0;
         /// <summary>When true, also paste the clipboard into the focused field.</summary>
         [JsonPropertyName("paste")]
         public bool Paste { get; set; }

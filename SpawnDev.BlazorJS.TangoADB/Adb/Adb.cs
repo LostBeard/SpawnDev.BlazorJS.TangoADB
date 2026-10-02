@@ -4,7 +4,7 @@ using SpawnDev.BlazorJS;
 
 namespace SpawnDev.BlazorJS.TangoADB
 {
-    /// <summary>Options for <see cref="Adb.Rm"/>.</summary>
+    /// <summary>Options for <see cref="Adb.Rm(string, AdbRmOptions?)"/> and <see cref="Adb.Rm(string[], AdbRmOptions?)"/>.</summary>
     public class AdbRmOptions
     {
         /// <summary>Remove directories and their contents recursively.</summary>

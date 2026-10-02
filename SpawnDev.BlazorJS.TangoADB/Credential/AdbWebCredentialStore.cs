@@ -7,7 +7,7 @@ namespace SpawnDev.BlazorJS.TangoADB
     /// An ADB credential store that generates an RSA private key with the Web Crypto API and
     /// persists it in IndexedDB. Pass an instance as
     /// <see cref="AdbDaemonAuthenticationOptions.CredentialStore"/>. Reusing the same store (and
-    /// <paramref name="appName"/>) means the device only has to approve "Allow USB debugging?" once.
+    /// app name) means the device only has to approve "Allow USB debugging?" once.
     /// Wraps the default export of @yume-chan/adb-credential-web.
     /// </summary>
     public class AdbWebCredentialStore : JSObject

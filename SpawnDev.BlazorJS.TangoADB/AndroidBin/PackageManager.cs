@@ -6,10 +6,30 @@ using SpawnDev.BlazorJS.JSObjects;
 namespace SpawnDev.BlazorJS.TangoADB
 {
     /// <summary>Where an installed package may live (<c>--install-location</c>).</summary>
-    public enum PackageManagerInstallLocation { Auto = 0, InternalOnly = 1, PreferExternal = 2 }
+    public enum PackageManagerInstallLocation
+    {
+        /// <summary>Let the system decide.</summary>
+        Auto = 0,
+        /// <summary>Internal storage only.</summary>
+        InternalOnly = 1,
+        /// <summary>Prefer external storage.</summary>
+        PreferExternal = 2,
+    }
 
     /// <summary>Why a package is being installed (<c>--install-reason</c>).</summary>
-    public enum PackageManagerInstallReason { Unknown = 0, AdminPolicy = 1, DeviceRestore = 2, DeviceSetup = 3, UserRequest = 4 }
+    public enum PackageManagerInstallReason
+    {
+        /// <summary>No reason given.</summary>
+        Unknown = 0,
+        /// <summary>Installed by an admin policy.</summary>
+        AdminPolicy = 1,
+        /// <summary>Restored from a device backup.</summary>
+        DeviceRestore = 2,
+        /// <summary>Installed during device setup.</summary>
+        DeviceSetup = 3,
+        /// <summary>Installed at the user's request.</summary>
+        UserRequest = 4,
+    }
 
     /// <summary>
     /// A subset of <c>pm install</c> flags. All optional; only set ones are sent. Property names

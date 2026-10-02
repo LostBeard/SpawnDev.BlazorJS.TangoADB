@@ -74,7 +74,7 @@ namespace SpawnDev.BlazorJS.TangoADB
 
     /// <summary>
     /// File transfer over the ADB sync service (push/pull/list/stat). Obtain via <see cref="Adb.Sync"/>;
-    /// call <see cref="Dispose"/> when finished. Wraps <c>AdbSync</c> from @yume-chan/adb.
+    /// call <see cref="Release"/> when finished. Wraps <c>AdbSync</c> from @yume-chan/adb.
     /// </summary>
     public class AdbSync : JSObject
     {

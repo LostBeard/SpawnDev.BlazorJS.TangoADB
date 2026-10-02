@@ -52,7 +52,15 @@ else
         try
         {
             var list = await sync.Readdir(path);
-            entries = list.Where(e => e.Name != "." && e.Name != "..").OrderByDescending(e => e.Type == LinuxFileType.Directory).ThenBy(e => e.Name).ToList();
+            // Each entry holds a JS handle: release the previous listing and the "." / ".." entries we drop.
+            foreach (var old in entries) old.Dispose();
+            entries = new List<AdbSyncEntry>();
+            foreach (var e in list)
+            {
+                if (e.Name == "." || e.Name == "..") e.Dispose();
+                else entries.Add(e);
+            }
+            entries = entries.OrderByDescending(e => e.Type == LinuxFileType.Directory).ThenBy(e => e.Name).ToList();
         }
         catch (Exception ex) { Notifications.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Readdir failed", Detail = ex.Message, Duration = 6000 }); }
         finally { await sync.Release(); sync.Dispose(); busy = false; }
@@ -60,7 +68,7 @@ else
 
     async Task OnRowClick(DataGridRowMouseEventArgs<AdbSyncEntry> args)
     {
-        if (args.Data.Type == LinuxFileType.Directory)
+        if (args.Data?.Type == LinuxFileType.Directory)
         {
             path = (path.TrimEnd('/')) + "/" + args.Data.Name;
             await Refresh();

@@ -35,7 +35,8 @@ namespace SpawnDev.BlazorJS.TangoADB
     /// <summary>
     /// A scrcpy video decoder built on the browser <c>VideoDecoder</c> (WebCodecs) API. Decodes the
     /// scrcpy media stream into <c>VideoFrame</c>s and draws them through a
-    /// <see cref="VideoFrameRenderer"/>. Pipe an <see cref="AdbScrcpyVideoStream.Stream"/> into
+    /// video frame renderer (<see cref="CanvasVideoFrameRenderer"/>, <see cref="BitmapVideoFrameRenderer"/>,
+    /// <see cref="WebGLVideoFrameRenderer"/> or <see cref="InsertableStreamVideoFrameRenderer"/>). Pipe an <see cref="AdbScrcpyVideoStream.Stream"/> into
     /// <see cref="Writable"/> to render. Wraps <c>WebCodecsVideoDecoder</c> from
     /// @yume-chan/scrcpy-decoder-webcodecs.
     /// </summary>

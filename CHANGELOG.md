@@ -2,6 +2,22 @@
 
 All notable changes to **SpawnDev.BlazorJS.TangoADB** are documented here.
 
+## 1.0.1 - unreleased
+
+### Fixed
+
+- `ScrcpyInjectTouchControlMessage.PointerId` and `ScrcpySetClipboardControlMessage.Sequence` are `BigInt<long>`
+  (were `long`). Tango writes them with `setUint64`, which needs a JS `BigInt`; a `long` serialized as a JS number and
+  `InjectTouch` threw `TypeError: Cannot mix BigInt and other types`. A `long` still converts implicitly.
+- XML docs: 12 doc warnings per target (ambiguous / unresolved crefs, undocumented enum members).
+- Demo: Install APK streams the picked `File` straight to the device (it copied the APK into .NET and back); the
+  Files page releases the JS handles of each listing it replaces; nullable warnings.
+
+### Tests
+
+- The Verification page also serializes an InjectTouch message and checks its 32 bytes (red-checked: with
+  `PointerId` as `long` it reports 19/20).
+
 ## 1.0.0
 
 First release. A SpawnDev.BlazorJS wrapper around [Tango](https://github.com/yume-chan/ya-webadb)
